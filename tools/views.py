@@ -9,7 +9,7 @@ from pypdf import PdfWriter # PDF jodne ke liye
 import io
 from .models import ToolHistory
 from django.conf import settings
-from rembg import remove # AI Library
+# from rembg import remove # AI Library
 from PIL import Image
 import cv2
 import numpy as np
@@ -137,32 +137,10 @@ def pdf_merger(request):
     return render(request, 'tools/pdf_tool.html', {'merged_pdf': merged_pdf_url})
 
 def bg_remover(request):
-    import os
-    os.environ['U2NET_HOME'] = os.path.join(settings.BASE_DIR, 'models')
-    result_image = None
-    if request.method == 'POST' and request.FILES.get('image'):
-        input_file = request.FILES['image']
-        
-        # 1. Image ko read karna
-        input_img = Image.open(input_file)
-        
-        # 2. AI Magic (Background hatana)
-        output_img = remove(input_img)
-        
-        # 3. Memory mein save karke browser ke liye taiyar karna
-        buffer = io.BytesIO()
-        output_img.save(buffer, format="PNG")
-        result_image = base64.b64encode(buffer.getvalue()).decode()
-
-        # 4. History save karna
-        if request.user.is_authenticated:
-            ToolHistory.objects.create(
-                user=request.user, 
-                tool_name="Magic BG Remover", 
-                details=f"Processed: {input_file.name}"
-            )
-
-    return render(request, 'tools/bg_remover.html', {'result_image': result_image})
+    # Asli logic ki jagah ek message dikha dein
+    return render(request, 'tools/bg_remover.html', {
+        'error_message': "AI Background Remover requires more RAM. Please upgrade to a premium server to use this feature."
+    })
 def scan_magic(request):
     result_image = None
     if request.method == 'POST' and request.FILES.get('image'):
