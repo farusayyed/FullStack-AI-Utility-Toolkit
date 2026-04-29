@@ -72,8 +72,9 @@ TEMPLATES = [
 WSGI_APPLICATION = 'core.wsgi.application'
 
 # 7. Database (MySQL)
+# settings.py mein DATABASE section aise likhein
 DATABASES = {
-    'default': env.db('DATABASE_URL')
+    'default': env.db('DATABASE_URL', default='postgres://localhost/name')
 }
 
 # 8. Custom User Model
