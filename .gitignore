@@ -1,0 +1,18 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+
+# Secret Keys
+.env
+
+# AI Models (Ye GitHub par nahi bhejna hai)
+models/
+*.onnx
+
+# Databases
+db.sqlite3
+
+# Static & Media
+staticfiles/
+media/

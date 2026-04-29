@@ -1,0 +1,113 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4">
+  <div class="glass-card p-5 mx-auto" style="max-width: 800px">
+    <h2 class="text-center mb-4 fw-bold">
+      <i class="bi bi-image"></i> Image Compressor
+    </h2>
+
+    {% if user.is_authenticated %}
+    <!-- --- CASE 1: USER LOGIN HAI (Asli Tool dikhao) --- -->
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div
+        class="mb-4 p-5 text-center border border-dashed rounded-4"
+        style="border: 2px dashed rgba(255, 255, 255, 0.2) !important"
+      >
+        <label class="form-label d-block mb-3 text-info"
+          >Upload your photo (JPG/PNG)</label
+        >
+        <input
+          type="file"
+          name="image"
+          class="form-control bg-dark text-white border-0"
+          accept="image/*"
+          required
+        />
+      </div>
+
+      <div class="mb-5">
+        <label class="form-label d-flex justify-content-between">
+          <span>Compression Quality</span>
+          <span id="qVal" class="text-primary fw-bold">60%</span>
+        </label>
+        <input
+          type="range"
+          name="quality"
+          class="form-range"
+          min="10"
+          max="90"
+          value="60"
+          oninput="document.getElementById('qVal').innerText = this.value + '%'"
+        />
+      </div>
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100 py-3 rounded-pill fw-bold shadow-lg"
+      >
+        🚀 COMPRESS IMAGE NOW
+      </button>
+    </form>
+
+    {% if compressed_url %}
+    <div
+      class="mt-5 p-4 bg-dark rounded-4 border border-primary animate__animated animate__zoomIn"
+    >
+      <div class="row align-items-center">
+        <div class="col-md-7 text-start">
+          <h5 class="text-primary mb-1">✅ Compression Complete!</h5>
+          <p class="small mb-0 opacity-75">
+            Size optimized from {{ original_size }}KB to {{ compressed_size }}KB
+          </p>
+        </div>
+        <div class="col-md-5 text-end">
+          <a
+            href="{{ compressed_url }}"
+            download
+            class="btn btn-success rounded-pill px-4"
+            >Download Now</a
+          >
+        </div>
+      </div>
+    </div>
+    {% endif %} {% else %}
+
+    <div class="text-center py-5">
+      <div class="display-1 mb-4" style="color: var(--accent); opacity: 0.5">
+        <i class="bi bi-lock-fill"></i>
+      </div>
+      <h3 class="fw-bold mb-3">Tool Locked</h3>
+      <p class="opacity-75 mb-4">
+        "Sign in to unlock advanced image compression and securely save your
+        activity history. Joining SwiftTools is completely free."
+      </p>
+
+      <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-2">
+        <a
+          href="/login/"
+          class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg fw-bold"
+          >Login to Unlock</a
+        >
+        <a
+          href="/signup/"
+          class="btn btn-outline-light btn-lg rounded-pill px-5"
+          >Create Account</a
+        >
+      </div>
+
+      <div class="mt-5 pt-4 border-top border-secondary opacity-50 small">
+        <div class="row">
+          <div class="col-4"><i class="bi bi-cloud-upload"></i> Cloud Save</div>
+          <div class="col-4">
+            <i class="bi bi-gear-wide-connected"></i> AI Engine
+          </div>
+          <div class="col-4">
+            <i class="bi bi-file-earmark-lock"></i> Secure
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

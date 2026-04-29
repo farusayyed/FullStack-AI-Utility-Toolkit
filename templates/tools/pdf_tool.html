@@ -1,0 +1,57 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4">
+  <div class="glass-card p-5 mx-auto text-center" style="max-width: 900px">
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-file-earmark-pdf-fill text-danger"></i> Smart PDF Merger
+    </h2>
+
+    {% if user.is_authenticated %}
+    <form
+      method="POST"
+      enctype="multipart/form-data"
+      class="p-4 border border-dashed rounded-4"
+    >
+      {% csrf_token %}
+      <i class="bi bi-cloud-upload display-3 opacity-25"></i>
+      <p class="mt-3">Select all your PDF files to merge at once.</p>
+      <input
+        type="file"
+        name="pdfs"
+        class="form-control bg-dark text-white mb-4"
+        accept=".pdf"
+        multiple
+        required
+      />
+      <button
+        type="submit"
+        class="btn btn-danger btn-lg rounded-pill px-5 shadow"
+      >
+        🚀 Merge PDFs Now
+      </button>
+    </form>
+
+    {% if merged_pdf %}
+    <div class="mt-5 animate__animated animate__bounceIn">
+      <div class="alert alert-success rounded-4">
+        <h5>✅ Files Merged Successfully!</h5>
+        <a
+          href="data:application/pdf;base64,{{ merged_pdf }}"
+          download="merged_document.pdf"
+          class="btn btn-dark rounded-pill mt-2"
+          >Download Merged PDF</a
+        >
+      </div>
+    </div>
+    {% endif %} {% else %}
+
+    <div class="py-5">
+      <i class="bi bi-lock-fill display-1 opacity-25"></i>
+      <h3 class="mt-3">Login to Unlock PDF Tools</h3>
+      <a href="/login/" class="btn btn-primary rounded-pill px-5 mt-3"
+        >Login Now</a
+      >
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

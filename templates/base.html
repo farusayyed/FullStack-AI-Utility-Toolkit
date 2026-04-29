@@ -1,0 +1,385 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SwiftTools | Premium Toolkit</title>
+
+    <!-- Fonts: Poppins & Inter -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Is line ko <head> ke andar paste karein -->
+    <link
+      rel="icon"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/icons/rocket-takeoff-fill.svg"
+      type="image/svg+xml"
+    />
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+    />
+
+    <!-- Animate.css (For smooth entry) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <style>
+      :root {
+        --glass: rgba(255, 255, 255, 0.05);
+        --border: rgba(255, 255, 255, 0.1);
+        --accent: #6366f1;
+      }
+
+      /* Global Layout */
+      body {
+        font-family: "Inter", sans-serif;
+        background: #0f172a;
+        color: white;
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* Custom Cursor Elements */
+      .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transition: transform 0.1s;
+      }
+      .cursor-outline {
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--accent);
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transition: all 0.15s ease-out;
+      }
+
+      /* Premium Navbar */
+      .navbar {
+        background: rgba(15, 23, 42, 0.8) !important;
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 0;
+        z-index: 1000;
+      }
+      .navbar-brand {
+        font-family: "Poppins", sans-serif;
+        font-size: 1.5rem;
+        letter-spacing: 1px;
+      }
+      .text-accent {
+        color: var(--accent) !important;
+      }
+
+      /* Main Content Container */
+      .content-wrapper {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+      }
+
+      /* Glassmorphism Cards */
+      .glass-card {
+        background: var(--glass);
+        backdrop-filter: blur(15px);
+        border: 1px solid var(--border);
+        border-radius: 24px;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      .glass-card:hover {
+        transform: translateY(-8px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      /* Dropdown Styling */
+      .dropdown-menu-dark {
+        background: #1e293b;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      }
+      .dropdown-item {
+        border-radius: 8px;
+        padding: 8px 15px;
+      }
+      .dropdown-item:hover {
+        background: var(--accent);
+        color: white;
+      }
+
+      /* Footer */
+      footer {
+        border-top: 1px solid var(--border);
+        font-size: 0.8rem;
+        opacity: 0.5;
+        padding: 20px 0;
+        background: rgba(0, 0, 0, 0.2);
+        margin-top: auto;
+      }
+
+      /* Professional Toast Styles */
+      .toast-container {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 10000;
+      }
+      .swift-toast {
+        background: rgba(30, 41, 59, 0.9) !important;
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--accent) !important;
+        color: white !important;
+        border-radius: 16px;
+        min-width: 300px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+      }
+      .btn-close-white {
+        filter: invert(1) grayscale(100%) brightness(200%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand" href="/"
+          >🚀 SWIFT<span class="text-accent">TOOLS</span></a
+        >
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto align-items-center">
+            <li class="nav-item"><a class="nav-link px-3" href="/">Home</a></li>
+
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle px-3"
+                href="#"
+                id="toolsDropdown"
+                role="button"
+                data-bs-toggle="dropdown"
+                >Tools</a
+              >
+              <ul
+                class="dropdown-menu dropdown-menu-dark shadow-lg border-secondary"
+              >
+                <li>
+                  <a class="dropdown-item py-2" href="/text-tool/"
+                    ><i class="bi bi-fonts me-2 text-primary"></i> Text
+                    Utility</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="/image-tool/"
+                    ><i class="bi bi-image me-2 text-success"></i> Image
+                    Compressor</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="/pdf-merger/"
+                    ><i
+                      class="bi bi-file-earmark-pdf-fill me-2 text-danger"
+                    ></i>
+                    PDF Merger</a
+                  >
+                </li>
+                <li><hr class="dropdown-divider border-secondary" /></li>
+                <li>
+                  <a class="dropdown-item py-2" href="/qr-generator/"
+                    ><i class="bi bi-qr-code me-2 text-info"></i> QR
+                    Generator</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="/bg-remover/"
+                    ><i class="bi bi-magic me-2 text-accent"></i> Magic BG
+                    Remover</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item py-2" href="/scanner/"
+                    ><i class="bi bi-camera-fill me-2 text-warning"></i>
+                    ScanMagic</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a
+                href="/dashboard/"
+                class="nav-link text-accent fw-bold px-lg-3"
+              >
+                <i class="bi bi-person-circle"></i> Hi, {{ user.username }}
+              </a>
+            </li>
+            <li class="nav-item">
+              <form action="{% url 'logout' %}" method="post" class="m-0 p-0">
+                {% csrf_token %}
+                <button
+                  type="submit"
+                  class="btn btn-link nav-link border-0 py-0 align-baseline"
+                >
+                  <i class="bi bi-box-arrow-right"></i> Logout
+                </button>
+              </form>
+            </li>
+            {% else %}
+            <li class="nav-item">
+              <a class="nav-link px-3" href="/login/">Login</a>
+            </li>
+            <li class="nav-item">
+              <a
+                class="btn btn-primary btn-sm ms-lg-3 rounded-pill px-4 shadow-sm"
+                href="/signup/"
+                >Join Free</a
+              >
+            </li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content-wrapper">{% block content %}{% endblock %}</div>
+
+    <!-- TOAST NOTIFICATIONS HTML -->
+    <div class="toast-container">
+      {% if messages %} {% for message in messages %}
+      <div
+        class="toast swift-toast show animate__animated animate__fadeInRight"
+        role="alert"
+      >
+        <div
+          class="toast-header bg-transparent text-white border-bottom border-secondary"
+        >
+          <i class="bi bi-stars text-accent me-2"></i>
+          <strong class="me-auto">SwiftTools System</strong>
+          <button
+            type="button"
+            class="btn-close btn-close-white"
+            data-bs-dismiss="toast"
+          ></button>
+        </div>
+        <div class="toast-body py-3">{{ message }}</div>
+      </div>
+      {% endfor %} {% endif %}
+    </div>
+
+    <!-- Smart Footer -->
+    {% if not "/login/" in request.path and not "/signup/" in request.path %}
+    <footer class="text-center">
+      <div class="container">
+        <p class="m-0">
+          &copy; 2026 SwiftTools | Designed for Professional Speed
+        </p>
+      </div>
+      <div
+        id="loader"
+        style="
+          display: none;
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: rgba(15, 23, 42, 0.9);
+          z-index: 10000;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+        "
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 4rem; height: 4rem"
+        ></div>
+        <h4 class="mt-4 fw-bold">AI Engine Processing...</h4>
+      </div>
+    </footer>
+    {% endif %}
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 1. Smooth Custom Cursor
+      const dot = document.querySelector(".cursor-dot");
+      const outline = document.querySelector(".cursor-outline");
+      window.addEventListener("mousemove", (e) => {
+        dot.style.left = `${e.clientX}px`;
+        dot.style.top = `${e.clientY}px`;
+        outline.animate(
+          { left: `${e.clientX}px`, top: `${e.clientY}px` },
+          { duration: 500, fill: "forwards" },
+        );
+      });
+
+      // 2. Navbar Scroll Effect
+      window.addEventListener("scroll", () => {
+        const nav = document.querySelector(".navbar");
+        if (window.scrollY > 50) {
+          nav.style.padding = "8px 0";
+          nav.style.background = "rgba(15, 23, 42, 0.95)";
+        } else {
+          nav.style.padding = "12px 0";
+          nav.style.background = "rgba(15, 23, 42, 0.8)";
+        }
+      });
+
+      // 3. Auto-hide Toasts after 4 seconds
+      document.addEventListener("DOMContentLoaded", function () {
+        var toasts = document.querySelectorAll(".toast");
+        toasts.forEach(function (toastEl) {
+          setTimeout(function () {
+            var bsToast = bootstrap.Toast.getOrCreateInstance(toastEl);
+            bsToast.hide();
+          }, 4000);
+        });
+      });
+      document.querySelectorAll("form").forEach((form) => {
+        form.onsubmit = function () {
+          document.getElementById("loader").style.display = "flex";
+        };
+      });
+    </script>
+  </body>
+</html>

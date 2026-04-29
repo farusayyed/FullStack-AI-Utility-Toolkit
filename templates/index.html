@@ -1,0 +1,328 @@
+{% extends 'base.html' %} {% block content %}
+<!-- =========================================================
+     CUSTOM PROFESSIONAL STYLING (Aesthetic & Interactive)
+     ========================================================= -->
+<style>
+  /* 1. Animation Logic */
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    70% {
+      box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px) rotate(3deg);
+    }
+    50% {
+      transform: translateY(-15px) rotate(1deg);
+    }
+  }
+
+  .pulse-dot {
+    width: 10px;
+    height: 10px;
+    background: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    animation: pulse 2s infinite;
+  }
+
+  .floating-box {
+    animation: float 6s ease-in-out infinite;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+  }
+
+  /* 2. Tool Card Premium Effects */
+  .tool-card {
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    background: rgba(255, 255, 255, 0.03);
+    position: relative;
+  }
+  .tool-card:hover {
+    background: rgba(99, 102, 241, 0.08) !important;
+    border-color: #6366f1 !important;
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6);
+  }
+  .tool-card i {
+    transition: 0.4s;
+  }
+  .tool-card:hover i {
+    transform: scale(1.2) rotate(8deg);
+  }
+
+  /* 3. Typography & Spacing */
+  .hero-title {
+    font-family: "Poppins", sans-serif;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    background: linear-gradient(to right, #fff, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat-badge {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.6;
+  }
+</style>
+
+<div class="container-fluid px-lg-5">
+  <div class="row align-items-center py-4 mt-lg-3">
+    <!-- Left: Content -->
+    <div
+      class="col-lg-7 text-center text-lg-start animate__animated animate__fadeInLeft"
+    >
+      <div class="mb-3">
+        <span
+          class="badge rounded-pill bg-dark border border-secondary p-2 px-3 small"
+        >
+          <span class="pulse-dot me-2"></span> AI Processing Nodes: Active
+        </span>
+      </div>
+
+      <h1 class="display-2 fw-bold mb-3 hero-title">
+        The Next-Gen <br />Utility Workspace.
+      </h1>
+
+      <p class="lead mb-4 opacity-75 fs-5 pe-lg-5">
+        Powerful AI tools for students and creators. Process text, images, and
+        documents with surgical precision and lightning speed.
+      </p>
+
+      <!-- Trust Bar -->
+      <div
+        class="d-flex flex-wrap gap-4 justify-content-center justify-content-lg-start mb-4"
+      >
+        <div class="stat-badge">
+          <i class="bi bi-cpu text-info"></i> Neural Processing
+        </div>
+        <div class="stat-badge">
+          <i class="bi bi-shield-check text-success"></i> Secure Storage
+        </div>
+        <div class="stat-badge">
+          <i class="bi bi-lightning-charge text-warning"></i> 0.2s Execution
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 justify-content-center justify-content-lg-start">
+        <a
+          href="#tools-grid"
+          class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow-lg fw-bold"
+        >
+          Explore All Tools <i class="bi bi-arrow-down-short ms-1"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Right: Professional Illustration -->
+    <div
+      class="col-lg-5 d-none d-lg-block text-center animate__animated animate__fadeInRight"
+    >
+      <div
+        class="glass-card p-5 floating-box shadow-lg border-secondary mx-auto"
+        style="max-width: 400px"
+      >
+        <div class="display-3 opacity-10 fw-bold mb-2">SWIFT</div>
+        <div class="h5 opacity-25 fw-light">INTELLIGENT . FAST . CLEAN</div>
+        <hr class="w-25 mx-auto border-secondary opacity-50 mt-4" />
+        <div class="mt-4 d-flex justify-content-center gap-4 opacity-25 h2">
+          <i class="bi bi-grid-1x2"></i>
+          <i class="bi bi-intersect"></i>
+          <i class="bi bi-stars"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 py-5" id="tools-grid">
+    <div class="col-12 text-center mb-2">
+      <h4 class="fw-light opacity-50 stat-badge">Essential AI Toolkit</h4>
+    </div>
+
+    <!-- Tool 1: Text Utility -->
+    <div class="col-md-6 col-lg-4">
+      <div class="glass-card p-5 text-center h-100 tool-card">
+        <div class="mb-4">
+          <i class="bi bi-fonts display-4 text-primary"></i>
+        </div>
+        <h3 class="fw-bold mb-3">Smart Text</h3>
+        <p class="opacity-75 small mb-4">
+          Advanced text manipulation, case conversion, and real-time word
+          analytics for academic reports.
+        </p>
+        <div class="badge bg-dark rounded-pill px-3 py-2 opacity-50 mb-3 small">
+          Efficiency Tool
+        </div>
+        <br />
+        <a
+          href="/text-tool/"
+          class="btn btn-outline-light rounded-pill px-4 stretched-link"
+          >Launch Tool</a
+        >
+      </div>
+    </div>
+
+    <!-- Tool 2: Image Compressor -->
+    <div class="col-md-6 col-lg-4">
+      <div
+        class="glass-card p-5 text-center h-100 tool-card border-success-subtle"
+      >
+        <div class="mb-4">
+          <i class="bi bi-image display-4 text-success"></i>
+        </div>
+        <h3 class="fw-bold mb-3">Image Pro</h3>
+        <p class="opacity-75 small mb-4">
+          Optimize and compress image file size by 80% without losing visual
+          quality. Ideal for web uploads.
+        </p>
+        <div class="badge bg-dark rounded-pill px-3 py-2 opacity-50 mb-3 small">
+          AI Optimization
+        </div>
+        <br />
+        <a
+          href="/image-tool/"
+          class="btn btn-outline-light rounded-pill px-4 stretched-link"
+          >Launch Tool</a
+        >
+      </div>
+    </div>
+
+    <!-- Tool 3: QR Generator -->
+    <div class="col-md-6 col-lg-4">
+      <div
+        class="glass-card p-5 text-center h-100 tool-card border-info-subtle"
+      >
+        <div class="mb-4">
+          <i class="bi bi-qr-code display-4 text-info"></i>
+        </div>
+        <h3 class="fw-bold mb-3">QR Generator</h3>
+        <p class="opacity-75 small mb-4">
+          Create production-ready vector QR codes for websites, contacts, or
+          encrypted text messages.
+        </p>
+        <div class="badge bg-dark rounded-pill px-3 py-2 opacity-50 mb-3 small">
+          Scannable Engine
+        </div>
+        <br />
+        <a
+          href="/qr-generator/"
+          class="btn btn-outline-light rounded-pill px-4 stretched-link"
+          >Launch Tool</a
+        >
+      </div>
+    </div>
+
+    <!-- Tool 4: PDF Merger -->
+    <div class="col-md-6 col-lg-4">
+      <div
+        class="glass-card p-5 text-center h-100 tool-card border-danger-subtle"
+      >
+        <div class="mb-4">
+          <i class="bi bi-file-earmark-pdf-fill display-4 text-danger"></i>
+        </div>
+        <h3 class="fw-bold mb-3">PDF Merger</h3>
+        <p class="opacity-75 small mb-4">
+          Merge multiple PDF documents into one organized file. The ultimate
+          academic time-saver.
+        </p>
+        <div class="badge bg-dark rounded-pill px-3 py-2 opacity-50 mb-3 small">
+          Document Pro
+        </div>
+        <br />
+        <a
+          href="/pdf-merger/"
+          class="btn btn-outline-light rounded-pill px-4 stretched-link"
+          >Launch Tool</a
+        >
+      </div>
+    </div>
+
+    <!-- Tool 5: Magic BG Remover -->
+    <div class="col-md-6 col-lg-4">
+      <div
+        class="glass-card p-5 text-center h-100 tool-card border-primary-subtle"
+      >
+        <div class="mb-4">
+          <i class="bi bi-magic display-4" style="color: #6366f1"></i>
+        </div>
+        <h3 class="fw-bold mb-3">BG Remover</h3>
+        <p class="opacity-75 small mb-4">
+          Automatic background removal from any image using high-precision
+          neural networks.
+        </p>
+        <div class="badge bg-dark rounded-pill px-3 py-2 opacity-50 mb-3 small">
+          AI Vision
+        </div>
+        <br />
+        <a
+          href="/bg-remover/"
+          class="btn btn-outline-light rounded-pill px-4 stretched-link"
+          >Launch Tool</a
+        >
+      </div>
+    </div>
+
+    <!-- Tool 6: ScanMagic AI -->
+    <div class="col-md-6 col-lg-4">
+      <div
+        class="glass-card p-5 text-center h-100 tool-card border-warning-subtle"
+      >
+        <div class="mb-4">
+          <i class="bi bi-camera-fill display-4 text-warning"></i>
+        </div>
+        <h3 class="fw-bold mb-3">ScanMagic AI</h3>
+        <p class="opacity-75 small mb-4">
+          Convert smartphone photos of notes into professional, high-contrast
+          digital document scans.
+        </p>
+        <div class="badge bg-dark rounded-pill px-3 py-2 opacity-50 mb-3 small">
+          Student Logic
+        </div>
+        <br />
+        <a
+          href="/scanner/"
+          class="btn btn-outline-light rounded-pill px-4 stretched-link"
+          >Launch Tool</a
+        >
+      </div>
+    </div>
+  </div>
+
+  <div class="row py-5 mt-5 border-top border-secondary">
+    <div class="col-md-4 text-center p-4">
+      <div class="h2 text-accent mb-3">
+        <i class="bi bi-lightning-fill"></i>
+      </div>
+      <h5 class="fw-bold">Ultra Fast</h5>
+      <p class="small opacity-50">
+        Tools are optimized for near-instant results with minimal latency.
+      </p>
+    </div>
+    <div class="col-md-4 text-center p-4">
+      <div class="h2 text-success mb-3"><i class="bi bi-lock-fill"></i></div>
+      <h5 class="fw-bold">Privacy First</h5>
+      <p class="small opacity-50">
+        Your data is processed and never stored permanently on our servers.
+      </p>
+    </div>
+    <div class="col-md-4 text-center p-4">
+      <div class="h2 text-info mb-3"><i class="bi bi-globe"></i></div>
+      <h5 class="fw-bold">Global Access</h5>
+      <p class="small opacity-50">
+        Use our professional suite from any device, anywhere in the world.
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

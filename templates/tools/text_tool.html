@@ -1,0 +1,112 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4">
+  <div class="glass-card p-5 mx-auto" style="max-width: 1000px">
+    <h2 class="text-center mb-4 fw-bold">
+      <i class="bi bi-fonts"></i> Smart Text Utility
+    </h2>
+
+    {% if user.is_authenticated %}
+
+    <form method="POST">
+      {% csrf_token %}
+      <textarea
+        class="form-control mb-4 bg-dark text-white border-secondary"
+        name="text"
+        rows="10"
+        style="border-radius: 15px; background: rgba(0, 0, 0, 0.3) !important"
+        placeholder="Apna text yahan paste karein..."
+      >
+{{ original_text }}</textarea
+      >
+
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-3">
+          <button
+            name="action"
+            value="uppercase"
+            class="btn btn-primary w-100 py-3 rounded-pill fw-bold"
+          >
+            UPPERCASE
+          </button>
+        </div>
+        <div class="col-md-3">
+          <button
+            name="action"
+            value="lowercase"
+            class="btn btn-secondary w-100 py-3 rounded-pill fw-bold"
+          >
+            lowercase
+          </button>
+        </div>
+        <div class="col-md-4">
+          <button
+            name="action"
+            value="remove_spaces"
+            class="btn btn-warning w-100 py-3 rounded-pill fw-bold"
+          >
+            Remove Extra Spaces
+          </button>
+        </div>
+      </div>
+    </form>
+
+    {% if result %}
+    <div class="mt-5 animate__animated animate__fadeInUp">
+      <h5 class="mb-3 opacity-75">Processed Result:</h5>
+      <textarea
+        class="form-control bg-dark text-success border-success mb-4"
+        rows="8"
+        readonly
+        style="border-radius: 15px; background: rgba(0, 0, 0, 0.4) !important"
+      >
+{{ result }}</textarea
+      >
+
+      <div class="row text-center g-3">
+        <div class="col-6">
+          <div class="p-3 border border-secondary rounded-4">
+            <strong>Words:</strong> {{ word_count }}
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="p-3 border border-secondary rounded-4">
+            <strong>Characters:</strong> {{ char_count }}
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %} {% else %}
+
+    <div class="text-center py-5 animate__animated animate__fadeIn">
+      <div class="display-1 mb-4" style="color: var(--accent); opacity: 0.5">
+        <i class="bi bi-lock-fill"></i>
+      </div>
+      <h3 class="fw-bold mb-3">Tool Locked</h3>
+      <p class="opacity-75 mb-4 px-lg-5">
+        "Please log in to unlock this advanced tool and start tracking your
+        activity history securely."
+      </p>
+      <div class="d-grid gap-3 d-sm-flex justify-content-sm-center mt-2">
+        <a
+          href="/login/"
+          class="btn btn-primary btn-lg rounded-pill px-5 shadow-lg fw-bold"
+          >Login to Unlock</a
+        >
+        <a
+          href="/signup/"
+          class="btn btn-outline-light btn-lg rounded-pill px-5"
+          >Join Free</a
+        >
+      </div>
+      <div class="mt-5 pt-4 border-top border-secondary">
+        <div class="row opacity-50 small">
+          <div class="col-4"><i class="bi bi-shield-check"></i> Secure</div>
+          <div class="col-4"><i class="bi bi-lightning-charge"></i> Fast</div>
+          <div class="col-4"><i class="bi bi-clock-history"></i> History</div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
