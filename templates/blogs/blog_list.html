@@ -1,0 +1,146 @@
+{% extends 'base.html' %} {% block title %}Blog Tools | SwiftTools{% endblock %}
+{% block content %}
+
+<div class="text-center mb-5">
+  <h2 class="fw-bold">🚀 All Tools</h2>
+  <p class="opacity-75">Choose your smart tool</p>
+</div>
+
+<style>
+  .tool-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 18px;
+    padding: 25px;
+    text-align: center;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    height: 100%;
+  }
+
+  .tool-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+  }
+
+  .tool-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+  }
+</style>
+
+<div class="container">
+  <div class="row g-4">
+    <!-- 1 -->
+    <div class="col-md-4">
+      <a
+        href="/blog/qr-code-generator/"
+        class="text-decoration-none text-white"
+      >
+        <div class="tool-card">
+          <div class="tool-icon">⚡</div>
+          <h5>QR Generator</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 2 -->
+    <div class="col-md-4">
+      <a
+        href="/blog/image-compression/"
+        class="text-decoration-none text-white"
+      >
+        <div class="tool-card">
+          <div class="tool-icon">🖼️</div>
+          <h5>Image Compression</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 3 -->
+    <div class="col-md-4">
+      <a href="/blog/pdf-merger/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">📄</div>
+          <h5>PDF Merger</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 4 -->
+    <div class="col-md-4">
+      <a href="/blog/age-calculator/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">🎂</div>
+          <h5>Age Calculator</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 5 -->
+    <div class="col-md-4">
+      <a href="/blog/text-tool/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">✍️</div>
+          <h5>Text Tool</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 6 -->
+    <div class="col-md-4">
+      <a href="/blog/scanner/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">📷</div>
+          <h5>Scanner</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 7 -->
+    <div class="col-md-4">
+      <a href="/blog/image-to-pdf/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">🧾</div>
+          <h5>Image to PDF</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 8 -->
+    <div class="col-md-4">
+      <a
+        href="/blog/signature-creator/"
+        class="text-decoration-none text-white"
+      >
+        <div class="tool-card">
+          <div class="tool-icon">✒️</div>
+          <h5>Signature Creator</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 9 -->
+    <div class="col-md-4">
+      <a href="/blog/focus-studio/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">🎧</div>
+          <h5>Focus Studio</h5>
+        </div>
+      </a>
+    </div>
+
+    <!-- 10 -->
+    <div class="col-md-4">
+      <a href="/blog/assignment-ai/" class="text-decoration-none text-white">
+        <div class="tool-card">
+          <div class="tool-icon">📘</div>
+          <h5>Assignment AI</h5>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

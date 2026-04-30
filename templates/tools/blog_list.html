@@ -1,0 +1,33 @@
+{% extends 'base.html' %} {% block title %}Blog List{% endblock %} {% block
+content %}
+
+<h2 class="mb-4">Blog Tools</h2>
+
+<div class="list-group">
+  <a
+    class="list-group-item list-group-item-action"
+    href="/blog/qr-code-generator/"
+  >
+    QR Code Generator
+  </a>
+
+  <a
+    class="list-group-item list-group-item-action"
+    href="/blog/image-compression/"
+  >
+    Image Compression
+  </a>
+
+  <a class="list-group-item list-group-item-action" href="/blog/pdf-merger/">
+    PDF Merger
+  </a>
+
+  <a
+    class="list-group-item list-group-item-action"
+    href="/blog/age-calculator/"
+  >
+    Age Calculator
+  </a>
+</div>
+
+{% endblock %}
