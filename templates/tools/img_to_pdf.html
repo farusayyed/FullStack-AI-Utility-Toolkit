@@ -1,0 +1,68 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4 text-center">
+  <div class="glass-card p-5 mx-auto" style="max-width: 900px">
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-file-earmark-pdf-fill text-danger"></i> SwiftPDF: Image to
+      PDF
+    </h2>
+
+    {% if user.is_authenticated %}
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+      <div
+        class="mb-4 p-5 border border-dashed rounded-4"
+        style="border: 2px dashed rgba(220, 53, 69, 0.3) !important"
+      >
+        <i class="bi bi-images display-3 opacity-25 mb-3"></i>
+        <p class="opacity-75">
+          Select all assignment photos (JPG/PNG) to combine into one PDF
+        </p>
+        <input
+          type="file"
+          name="images"
+          class="form-control bg-dark text-white border-0"
+          accept="image/*"
+          multiple
+          required
+        />
+      </div>
+      <button
+        type="submit"
+        class="btn btn-danger btn-lg rounded-pill px-5 fw-bold shadow"
+      >
+        🚀 GENERATE PDF
+      </button>
+    </form>
+
+    {% if pdf_data %}
+    <script>
+      fireConfetti();
+    </script>
+    <div class="mt-5 animate__animated animate__fadeIn">
+      <div class="alert alert-success rounded-4 py-4">
+        <h5 class="fw-bold mb-3">✅ Your PDF is ready for download!</h5>
+        <a
+          href="data:application/pdf;base64,{{ pdf_data }}"
+          download="swift_converted.pdf"
+          class="btn btn-dark btn-lg rounded-pill px-5"
+          >Download Now</a
+        >
+      </div>
+    </div>
+    {% endif %} {% else %}
+    <!-- Locked UI -->
+    <div class="py-5">
+      <i class="bi bi-lock-fill display-1 opacity-25"></i>
+      <h3 class="fw-bold mt-3">PDF Conversion Locked</h3>
+      <p class="opacity-75">
+        Sign in to convert multiple images into a professional PDF and save it
+        to your history.
+      </p>
+      <a href="/login/" class="btn btn-primary rounded-pill px-5 mt-3 shadow"
+        >Login to Unlock</a
+      >
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

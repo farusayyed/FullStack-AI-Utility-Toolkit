@@ -1,0 +1,139 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4 text-center">
+  <div
+    class="glass-card p-5 mx-auto"
+    style="
+      max-width: 900px;
+      min-height: 500px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    "
+  >
+    <h2 class="fw-bold mb-5">
+      <i class="bi bi-mask text-accent"></i> FlowState Focus Studio
+    </h2>
+
+    {% if user.is_authenticated %}
+    <div class="row align-items-center">
+      <!-- Left: Timer -->
+      <div class="col-md-6 border-end border-secondary">
+        <div class="display-1 fw-bold mb-3" id="timer">25:00</div>
+        <p
+          class="text-accent text-uppercase small letter-spacing-2"
+          id="status"
+        >
+          Focus Mode
+        </p>
+        <div class="d-flex gap-2 justify-content-center mt-4">
+          <button
+            onclick="toggleTimer()"
+            id="startBtn"
+            class="btn btn-primary rounded-pill px-4"
+          >
+            Start Session
+          </button>
+          <button
+            onclick="resetTimer()"
+            class="btn btn-outline-light rounded-pill px-4"
+          >
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Ambient Sounds -->
+      <div class="col-md-6 mt-4 mt-md-0">
+        <h5 class="mb-4 opacity-75">Ambient Backgrounds</h5>
+        <div class="d-grid gap-3 px-4">
+          <div
+            class="d-flex justify-content-between align-items-center bg-dark p-3 rounded-pill border border-secondary"
+          >
+            <span><i class="bi bi-cloud-rain-fill me-2"></i> Rainy Day</span>
+            <audio
+              id="rainAudio"
+              loop
+              src="https://www.soundjay.com/nature/rain-01.mp3"
+            ></audio>
+            <input
+              type="checkbox"
+              class="form-check-input"
+              onchange="toggleAudio('rainAudio', this)"
+            />
+          </div>
+          <div
+            class="d-flex justify-content-between align-items-center bg-dark p-3 rounded-pill border border-secondary"
+          >
+            <span><i class="bi bi-cup-hot-fill me-2"></i> Lo-Fi Cafe</span>
+            <audio
+              id="cafeAudio"
+              loop
+              src="https://p.scdn.co/mp3-preview/3815c478c9d09a473f324867b9310cae797e8e50"
+            ></audio>
+            <input
+              type="checkbox"
+              class="form-check-input"
+              onchange="toggleAudio('cafeAudio', this)"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Timer Logic (JavaScript) -->
+    <script>
+      let timeLeft = 25 * 60;
+      let timerId = null;
+      function updateDisplay() {
+        let mins = Math.floor(timeLeft / 60);
+        let secs = timeLeft % 60;
+        document.getElementById("timer").innerText =
+          `${mins}:${secs < 10 ? "0" : ""}${secs}`;
+      }
+      function toggleTimer() {
+        if (timerId) {
+          clearInterval(timerId);
+          timerId = null;
+          document.getElementById("startBtn").innerText = "Resume";
+        } else {
+          document.getElementById("startBtn").innerText = "Pause";
+          timerId = setInterval(() => {
+            timeLeft--;
+            updateDisplay();
+            if (timeLeft === 0) {
+              clearInterval(timerId);
+              fireConfetti();
+              alert("Session Complete!");
+            }
+          }, 1000);
+        }
+      }
+      function resetTimer() {
+        clearInterval(timerId);
+        timerId = null;
+        timeLeft = 25 * 60;
+        updateDisplay();
+        document.getElementById("startBtn").innerText = "Start Session";
+      }
+      function toggleAudio(id, cb) {
+        let audio = document.getElementById(id);
+        if (cb.checked) audio.play();
+        else audio.pause();
+      }
+    </script>
+
+    {% else %}
+    <div class="py-5 text-center">
+      <i class="bi bi-lock-fill display-1 opacity-25"></i>
+      <h3 class="fw-bold mt-3">Study Workspace Locked</h3>
+      <p class="opacity-75">
+        Login to unlock your personal focus studio and track your study hours.
+      </p>
+      <a href="/login/" class="btn btn-primary rounded-pill px-5 mt-3 shadow"
+        >Login to Unlock</a
+      >
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

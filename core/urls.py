@@ -7,7 +7,7 @@ from django.conf import settings
 from django.conf.urls.static import static
 
 # Tools aur Accounts ke views import karna
-from tools.views import text_utility, image_compressor, qr_generator, pdf_merger, bg_remover, scan_magic
+from tools.views import text_utility, image_compressor, qr_generator, pdf_merger, scan_magic,age_calculator,image_to_pdf, signature_creator,focus_studio,text_to_handwriting
 from accounts.views import signup_view, dashboard_view
 from django.contrib.auth import views as auth_views
 
@@ -16,12 +16,7 @@ def home(request):
     return render(request, 'index.html')
 
 # --- SECRET ADMIN SETUP ---
-def create_admin_once(request):
-    User = get_user_model()
-    if not User.objects.filter(username="admin").exists():
-        User.objects.create_superuser("admin", "admin@email.com", "pass1234")
-        return HttpResponse("✅ Admin Created! User: admin, Pass: pass1234")
-    return HttpResponse("ℹ️ Admin already exists.")
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
@@ -32,17 +27,22 @@ urlpatterns = [
     path('image-tool/', image_compressor, name='image_compressor'),
     path('qr-generator/', qr_generator, name='qr_generator'),
     path('pdf-merger/', pdf_merger, name='pdf_merger'),
-    path('bg-remover/', bg_remover, name='bg_remover'),
     path('scanner/', scan_magic, name='scan_magic'),
+    path('age-calculator/', age_calculator, name='age_calculator'),
+    path('image-to-pdf/', image_to_pdf, name='img_to_pdf'),
 
     # Auth Paths
     path('signup/', signup_view, name='signup'),
     path('login/', auth_views.LoginView.as_view(template_name='accounts/login.html'), name='login'),
     path('logout/', auth_views.LogoutView.as_view(next_page='home'), name='logout'),
     path('dashboard/', dashboard_view, name='dashboard'),
+    path('signature-creator/', signature_creator, name='signature_creator'),
+    path('focus-studio/', focus_studio, name='focus_studio'),
+    path('assignment-ai/', text_to_handwriting, name='handwriting_tool'),
+    
 
     # Secret Link (Bina terminal ke admin banane ke liye)
-    path('secret-admin-setup/', create_admin_once),
+
 ]
 
 if settings.DEBUG:

@@ -13,6 +13,7 @@ from django.conf import settings
 from PIL import Image
 import cv2
 import numpy as np
+import datetime 
 # --- Tool 1: Text Utility ---
 def text_utility(request):
     if request.method == 'POST':
@@ -171,3 +172,154 @@ def scan_magic(request):
             )
 
     return render(request, 'tools/scanner_tool.html', {'result_image': result_image})
+def age_calculator(request):
+    age_data = None
+    if request.method == 'POST':
+        dob_str = request.POST.get('dob', '')
+        if dob_str:
+            # 1. Date of Birth ko Python format mein badalna
+            birth_date = datetime.datetime.strptime(dob_str, "%Y-%m-%d").date()
+            today = datetime.date.today()
+            
+            # 2. Asli Calculation (Years, Months, Days)
+            years = today.year - birth_date.year
+            months = today.month - birth_date.month
+            days = today.day - birth_date.day
+
+            # Agar mahina ya din minus mein ho toh adjust karna
+            if days < 0:
+                months -= 1
+                days += 30
+            if months < 0:
+                years -= 1
+                months += 12
+
+            age_data = {
+                'years': years,
+                'months': months,
+                'days': days
+            }
+
+            # 3. History Save karna
+            if request.user.is_authenticated:
+                ToolHistory.objects.create(
+                    user=request.user, 
+                    tool_name="Age Calculator", 
+                    details=f"DOB: {dob_str} | Result: {years}y {months}m"
+                )
+
+    return render(request, 'tools/age_tool.html', {'age_data': age_data})
+from PIL import Image
+import io
+import base64
+
+def image_to_pdf(request):
+    pdf_data = None
+    if request.method == 'POST' and request.FILES.getlist('images'):
+        image_files = request.FILES.getlist('images')
+        image_list = []
+
+        try:
+            for f in image_files:
+                img = Image.open(f)
+                # Image ko RGB mein convert karna zaroori hai PDF banane ke liye
+                if img.mode != 'RGB':
+                    img = img.convert('RGB')
+                image_list.append(img)
+
+            if image_list:
+                # Pehli image ko base banakar baaki sab ko append karna
+                output = io.BytesIO()
+                image_list[0].save(output, format="PDF", save_all=True, append_images=image_list[1:])
+                
+                # Base64 mein badalna taki direct download ho sake
+                pdf_data = base64.b64encode(output.getvalue()).decode()
+
+                if request.user.is_authenticated:
+                    ToolHistory.objects.create(
+                        user=request.user, 
+                        tool_name="Image to PDF", 
+                        details=f"Converted {len(image_list)} images to PDF"
+                    )
+        except Exception as e:
+            print(f"Error: {e}")
+
+    return render(request, 'tools/img_to_pdf.html', {'pdf_data': pdf_data})
+def signature_creator(request):
+    if request.method == 'POST':
+        if request.user.is_authenticated:
+            ToolHistory.objects.create(
+                user=request.user, 
+                tool_name="Digital Signature", 
+                details="Created a new digital signature"
+            )
+    return render(request, 'tools/sign_tool.html')
+
+def focus_studio(request):
+    if request.method == 'POST':
+        if request.user.is_authenticated:
+            ToolHistory.objects.create(
+                user=request.user, 
+                tool_name="Focus Studio", 
+                details="Started a deep work session"
+            )
+    return render(request, 'tools/focus_tool.html')
+
+import os, io, base64, textwrap, requests
+from PIL import Image, ImageDraw, ImageFont
+from django.conf import settings
+
+def text_to_handwriting(request):
+    handwritten_img = None
+    if request.method == 'POST':
+        text = request.POST.get('content', '')
+        if text:
+            # --- STEP 1: FONT AUTO-DOWNLOAD LOGIC ---
+            font_path = os.path.join(settings.BASE_DIR, "static", "handwriting.ttf")
+            if not os.path.exists(font_path):
+                # Agar font nahi hai, toh internet se download karo (Dancing Script font)
+                font_url = "https://github.com/google/fonts/raw/main/ofl/dancingscript/DancingScript%5Bwght%5D.ttf"
+                response = requests.get(font_url)
+                with open(font_path, "wb") as f:
+                    f.write(response.content)
+
+            # --- STEP 2: CREATE NOTEBOOK PAGE DYNAMICALLY ---
+            # Hum ek 800x1000 ka safed kagaz bana rahe hain
+            img = Image.new('RGB', (800, 1000), color=(255, 255, 255))
+            draw = ImageDraw.Draw(img)
+
+            # Neeli lines draw karna (Jaise notebook mein hoti hain)
+            for i in range(50, 1000, 40):
+                draw.line([(0, i), (800, i)], fill=(200, 230, 255), width=2)
+            
+            # Laal margin line draw karna
+            draw.line([(70, 0), (70, 1000)], fill=(255, 200, 200), width=3)
+
+            # --- STEP 3: WRITE TEXT ON PAGE ---
+            try:
+                font = ImageFont.truetype(font_path, 30)
+            except:
+                font = ImageFont.load_default()
+
+            # Text ko lines mein todna taaki margin ke andar rahe
+            lines = textwrap.wrap(text, width=45)
+            
+            y_text = 60 # Shuruat ki unchai
+            for line in lines:
+                # Margin (75px) se shuru karke likhna
+                draw.text((85, y_text), line, fill=(0, 15, 85), font=font)
+                y_text += 40 
+
+            # --- STEP 4: OUTPUT TO BROWSER ---
+            buffer = io.BytesIO()
+            img.save(buffer, format="PNG")
+            handwritten_img = base64.b64encode(buffer.getvalue()).decode()
+
+            if request.user.is_authenticated:
+                ToolHistory.objects.create(
+                    user=request.user, 
+                    tool_name="Assignment AI", 
+                    details="Generated handwritten page"
+                )
+
+    return render(request, 'tools/handwriting_tool.html', {'handwritten_img': handwritten_img})

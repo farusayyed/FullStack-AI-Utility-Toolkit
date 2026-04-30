@@ -1,0 +1,75 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4">
+  <div class="glass-card p-5 mx-auto text-center" style="max-width: 700px">
+    <h2 class="fw-bold mb-4">
+      <i class="bi bi-calendar-check text-info"></i> Precise Age Calculator
+    </h2>
+
+    {% if user.is_authenticated %}
+    <form method="POST" class="mb-4">
+      {% csrf_token %}
+      <p class="opacity-75">Select your Date of Birth:</p>
+      <input
+        type="date"
+        name="dob"
+        class="form-control bg-dark text-white border-secondary py-3 px-4 mb-4 text-center"
+        style="border-radius: 15px; font-size: 1.2rem"
+        required
+      />
+
+      <button
+        type="submit"
+        class="btn btn-info btn-lg rounded-pill px-5 fw-bold shadow-lg text-white"
+      >
+        🚀 CALCULATE AGE
+      </button>
+    </form>
+
+    {% if age_data %}
+    <script>
+      fireConfetti();
+    </script>
+    <!-- Success Animation -->
+
+    <div class="mt-5 animate__animated animate__zoomIn">
+      <h4 class="opacity-50 mb-3">You are exactly</h4>
+      <div class="row g-3">
+        <div class="col-4">
+          <div class="p-3 bg-dark rounded-4 border border-info">
+            <h2 class="fw-bold text-info m-0">{{ age_data.years }}</h2>
+            <small class="opacity-50">Years</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-3 bg-dark rounded-4 border border-info">
+            <h2 class="fw-bold text-info m-0">{{ age_data.months }}</h2>
+            <small class="opacity-50">Months</small>
+          </div>
+        </div>
+        <div class="col-4">
+          <div class="p-3 bg-dark rounded-4 border border-info">
+            <h2 class="fw-bold text-info m-0">{{ age_data.days }}</h2>
+            <small class="opacity-50">Days</small>
+          </div>
+        </div>
+      </div>
+      <p class="mt-4 text-info opacity-75">Old today!</p>
+    </div>
+    {% endif %} {% else %}
+    <!-- Locked UI -->
+    <div class="py-5">
+      <div class="display-1 text-info opacity-25 mb-4">
+        <i class="bi bi-calendar-x"></i>
+      </div>
+      <h3 class="fw-bold">Calculator Locked</h3>
+      <p class="opacity-75">
+        Login to calculate your precise age and save it to your dashboard.
+      </p>
+      <a href="/login/" class="btn btn-primary rounded-pill px-5 mt-3 shadow"
+        >Login to Unlock</a
+      >
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

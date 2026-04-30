@@ -1,0 +1,119 @@
+{% extends 'base.html' %} {% block content %}
+<div class="container py-4 text-center">
+  <div class="glass-card p-5 mx-auto" style="max-width: 900px">
+    <h2 class="fw-bold mb-4">
+      <i
+        class="bi bi-eye text-primary animate__animated animate__pulse animate__infinite"
+      ></i>
+      VisionPro: Real-Time AI
+    </h2>
+
+    {% if user.is_authenticated %}
+    <p class="opacity-75 mb-4">
+      Camera chalu karein aur AI ko apne aas-paas ki cheezein dikhayein.
+    </p>
+
+    <!-- Video Preview Box -->
+    <div
+      class="position-relative mx-auto rounded-4 overflow-hidden shadow-lg mb-4"
+      style="max-width: 640px; border: 2px solid var(--accent)"
+    >
+      <video
+        id="webcam"
+        autoplay
+        muted
+        width="640"
+        height="480"
+        style="width: 100%; height: auto"
+      ></video>
+      <!-- AI Overlay (Boxes yahan dikhenge) -->
+      <canvas
+        id="overlay"
+        class="position-absolute top-0 start-0"
+        width="640"
+        height="480"
+        style="width: 100%; height: auto"
+      ></canvas>
+    </div>
+
+    <div class="d-flex gap-3 justify-content-center">
+      <button
+        id="enableWebcam"
+        class="btn btn-primary rounded-pill px-5 py-3 fw-bold"
+      >
+        🚀 START AI CAMERA
+      </button>
+    </div>
+
+    <!-- AI Status -->
+    <div id="status" class="mt-4 text-accent small">
+      AI Engine: Standing by...
+    </div>
+
+    <!-- Hidden Form -->
+    <form id="vHistory" method="POST" style="display: none">
+      {% csrf_token %}
+    </form>
+
+    <!-- TensorFlow.js AI Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd"></script>
+
+    <script>
+      const video = document.getElementById("webcam");
+      const canvas = document.getElementById("overlay");
+      const ctx = canvas.getContext("2d");
+      const btn = document.getElementById("enableWebcam");
+      const status = document.getElementById("status");
+      let model = undefined;
+
+      // 1. Model Load karna
+      status.innerText = "Loading AI Model... Please wait.";
+      cocoSsd.load().then((lModel) => {
+        model = lModel;
+        status.innerText = "AI Model Ready! Click start.";
+      });
+
+      btn.onclick = () => {
+        navigator.mediaDevices.getUserMedia({ video: true }).then((stream) => {
+          video.srcObject = stream;
+          btn.style.display = "none";
+          document.getElementById("vHistory").submit(); // Save History
+          predict();
+        });
+      };
+
+      function predict() {
+        model.detect(video).then((predictions) => {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          predictions.forEach((p) => {
+            // Box drawing logic
+            ctx.strokeStyle = "#6366f1";
+            ctx.lineWidth = 4;
+            ctx.strokeRect(p.bbox[0], p.bbox[1], p.bbox[2], p.bbox[3]);
+            // Label drawing
+            ctx.fillStyle = "#6366f1";
+            ctx.fillRect(p.bbox[0], p.bbox[1], p.class.length * 10, 20);
+            ctx.fillStyle = "white";
+            ctx.fillText(p.class.toUpperCase(), p.bbox[0] + 5, p.bbox[1] + 15);
+          });
+          requestAnimationFrame(predict);
+        });
+      }
+    </script>
+    {% else %}
+    <div class="py-5">
+      <i class="bi bi-lock-fill display-1 opacity-25"></i>
+      <h3 class="fw-bold mt-3">Vision AI Locked</h3>
+      <p class="opacity-75">
+        Login to experience real-time AI object recognition directly in your
+        browser.
+      </p>
+      <a href="/login/" class="btn btn-primary rounded-pill px-5 mt-3 shadow"
+        >Login to Unlock</a
+      >
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
