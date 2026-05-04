@@ -9,6 +9,8 @@ from .models import ToolHistory
 from django.conf import settings
 import cv2
 import numpy as np
+from deep_translator import GoogleTranslator
+
 
 # --- Tool 1: Text Utility ---
 def text_utility(request):
@@ -323,3 +325,32 @@ def blog_list(request):
 
 def blog_detail(request, slug):
     return render(request, f"blogs/{slug}.html")
+
+def translate_tool(request):
+    translated_text = None
+    original_text = ""
+    target_lang = "en"
+
+    if request.method == 'POST':
+        original_text = request.POST.get('text', '')
+        target_lang = request.POST.get('lang', 'en')
+
+        if original_text:
+            try:
+                # Naya logic jo Python 3.13 par chalega
+                translated_text = GoogleTranslator(source='auto', target=target_lang).translate(original_text)
+
+                if request.user.is_authenticated:
+                    ToolHistory.objects.create(
+                        user=request.user, 
+                        tool_name="AI Translator", 
+                        details=f"Translated to {target_lang}: {original_text[:30]}..."
+                    )
+            except Exception as e:
+                translated_text = f"Error: {str(e)}"
+
+    return render(request, 'tools/translate_tool.html', {
+        'translated_text': translated_text,
+        'original_text': original_text,
+        'target_lang': target_lang
+    })

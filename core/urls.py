@@ -18,7 +18,7 @@ from tools.views import (
     focus_studio,
     text_to_handwriting,
     blog_list,
-    blog_detail
+    blog_detail,translate_tool
 )
 
 from accounts import views as account_views
@@ -54,6 +54,7 @@ urlpatterns = [
     # ---------------- BLOG ----------------
     path('blog/', blog_list, name='blog_list'),
     path('blog/<slug:slug>/', blog_detail, name='blog_detail'),
+    path('translator/', translate_tool, name='translator_tool'),
 ]
 
 # MEDIA FILES (development only)
